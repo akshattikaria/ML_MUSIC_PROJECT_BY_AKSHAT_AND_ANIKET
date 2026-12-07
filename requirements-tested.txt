@@ -1,4 +1,4 @@
-# Exact direct dependency versions used for the included v2 results (Python 3.13.18).
+# Exact versions used for the included results. Use Python 3.12 or 3.13 (64-bit).
 # Install from the project directory; transitive dependencies are resolver-managed.
 -e .[notebook,test,app,audio]
 numpy==2.5.3

@@ -155,3 +155,11 @@ def test_corrupt_discovery_transform_fails_cli_without_replacing_evidence(
     error = capsys.readouterr().err
     assert "Could not load the saved discovery transform" in error
     assert "Traceback" not in error
+
+
+def test_git_state_is_optional_for_zip_downloads(tmp_path, monkeypatch):
+    # A folder extracted from a GitHub ZIP is not a Git checkout (and Git may be missing).
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    assert verification.git_state(tmp_path) == {
+        "source_git_commit": None, "source_git_worktree_dirty": None,
+    }

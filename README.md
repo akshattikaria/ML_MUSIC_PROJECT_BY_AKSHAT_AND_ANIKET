@@ -24,7 +24,7 @@ Start with [the executed notebook](notebooks/MusicMap.ipynb), [the lab report](r
 | Statistics | point estimates | 95% **bootstrap intervals** and exact **McNemar tests** against earlier runs |
 | Your own music | not supported | `musicmap predict --audio song.mp3` — FMA-compatible feature extraction |
 | Demo | static HTML map | **Streamlit app**: explore tracks, upload audio, interactive map, results |
-| Compatibility | Python 3.12, scikit-learn 1.8, pandas 2 | Python 3.11–3.13, scikit-learn 1.5–1.9, pandas 2–3 |
+| Setup | manual commands | **one-click** `setup_windows.bat` / `run_app.bat`; Python 3.12–3.13, scikit-learn 1.8 |
 | Reports | prose patched by string replacement | regenerated cleanly from measurements; numbers in this README are filled in automatically |
 
 The protocol stays strict: every tuning and ensembling decision uses only the official training partition (artist-grouped CV); validation picks the champion; `selection.json` is saved **before** test data are requested (an automated test enforces this).
@@ -60,19 +60,34 @@ The official test set was already viewed in the original project, so these score
 
 Top-1 random chance is **12.5%** for eight balanced genres; top-3 random chance is **37.5%**. Ensemble CV scores are internal tuning diagnostics, not a fully nested evaluation of the complete ensemble. The saved bootstrap intervals and McNemar tests operate on tracks and do not account for dependence between tracks by the same artist; they should not be used to claim a proven improvement on new artists.
 
-## Setup
+## Quick start (Windows)
 
-Python 3.11–3.13. From the extracted `musicmap` folder:
+You need **Python 3.12 (64-bit)**. Python 3.13 also works; **3.14 and newer are not supported yet**. If you don't have 3.12, open PowerShell and run `py install 3.12`, or download the "Windows installer (64-bit)" from [python.org](https://www.python.org/downloads/).
+
+1. Extract the project folder.
+2. Double-click **`setup_windows.bat`**. It creates a private environment in `.venv`, installs everything and runs a test prediction. This takes 3–10 minutes, once.
+3. Double-click **`run_app.bat`** whenever you want to use MusicMap. Your browser opens at http://localhost:8501. Keep the black window open while you use the app.
+
+On macOS or Linux, run `./setup.sh` once, then `.venv/bin/musicmap app`.
+
+## Manual setup
 
 ~~~sh
-python -m venv .venv
-source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt "scikit-learn==1.8.0"
+py -3.12 -m venv .venv                       # macOS/Linux: python3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1                  # macOS/Linux: source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt     # app + audio support
 ~~~
 
-`requirements.txt` installs the package plus the notebook, test, demo-app and audio extras. For the exact versions used to produce the included results, use `requirements-tested.txt` instead. A minimal install is `python -m pip install -e .`.
+Activate the environment again (second line) in every new terminal; the prompt must start with `(.venv)`, otherwise `musicmap` is "not recognized".
 
-The included serialized models were trained with **scikit-learn 1.8.0**; use that version when loading them. Install **FFmpeg** (including `ffprobe`) for M4A/AAC input or other files the default audio decoder cannot read, for example `sudo apt install ffmpeg` on Ubuntu or `brew install ffmpeg` on macOS; on Windows install FFmpeg and add its `bin` directory to `PATH`. WAV and MP3 are supported by the default decoder in the tested environment.
+| File | Installs |
+|:--|:--|
+| `requirements.txt` | MusicMap, the demo app and audio-file support (enough for everything except the notebook and tests) |
+| `requirements-dev.txt` | All of the above plus JupyterLab and pytest |
+| `requirements-tested.txt` | The exact versions used to produce the included results |
+
+The included models were trained with **scikit-learn 1.8**, which the package pins automatically. Install **FFmpeg** (including `ffprobe`) only if you want M4A/AAC input: `sudo apt install ffmpeg` on Ubuntu, `brew install ffmpeg` on macOS, or on Windows install FFmpeg and add its `bin` folder to `PATH`. WAV, MP3, OGG and FLAC work without it.
 
 ## Use it
 
@@ -92,10 +107,12 @@ Input audio must be at least one second long and have a native sample rate of **
 
 ## Reproduce from scratch
 
+Install the extra tools first with `python -m pip install -r requirements-dev.txt`.
+
 ~~~sh
 musicmap improve --seed 42        # tuning, ensembles, refit, test, discovery, reports
-python -m pytest -q --junitxml=/tmp/musicmap-tests.xml
-python scripts/verify_artifacts.py --test-report /tmp/musicmap-tests.xml
+python -m pytest -q --junitxml=test-report.xml
+python scripts/verify_artifacts.py --test-report test-report.xml
 python scripts/build_notebook.py --execute
 ~~~
 

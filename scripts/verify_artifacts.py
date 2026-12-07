@@ -241,6 +241,24 @@ def verify_artifacts(root: Path) -> dict:
     }
 
 
+def git_state(root: Path) -> dict:
+    """Record the Git commit when available; a ZIP download is not a Git checkout.
+
+    Source files are always fingerprinted by SHA-256 below, so verification
+    does not depend on Git being installed.
+    """
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        dirty = bool(subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=root, text=True, stderr=subprocess.DEVNULL,
+        ).strip())
+    except (OSError, subprocess.CalledProcessError):
+        return {"source_git_commit": None, "source_git_worktree_dirty": None}
+    return {"source_git_commit": commit, "source_git_worktree_dirty": dirty}
+
+
 def verify_and_write(root: Path, pytest_report: Path, output: Path) -> dict:
     tests = test_summary(pytest_report)
     result = verify_artifacts(root)
@@ -249,8 +267,7 @@ def verify_and_write(root: Path, pytest_report: Path, output: Path) -> dict:
         "automated_test_outcomes": tests,
         "pytest_report_sha256": sha256(pytest_report),
         "verified_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source_git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
-        "source_git_worktree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True).strip()),
+        **git_state(root),
         "source_sha256": {
             str(path.relative_to(root)): sha256(path)
             for path in sorted([*root.glob("src/musicmap/*.py"), root / "scripts/verify_artifacts.py"])

@@ -498,12 +498,12 @@ Future work: learn directly from mel-spectrograms with a CNN or use pretrained a
 ## 9. Reproduction and deliverables
 
 ~~~sh
-python -m pip install -r requirements.txt "scikit-learn==1.8.0"
+python -m pip install -r requirements-dev.txt
 musicmap improve --seed 42
 musicmap predict --track-id 704
 musicmap neighbors --track-id 704 --k 5
-python -m pytest -q --junitxml=/tmp/musicmap-tests.xml
-python scripts/verify_artifacts.py --test-report /tmp/musicmap-tests.xml
+python -m pytest -q --junitxml=test-report.xml
+python scripts/verify_artifacts.py --test-report test-report.xml
 jupyter lab notebooks/MusicMap.ipynb
 ~~~
 

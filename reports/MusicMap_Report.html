@@ -924,8 +924,8 @@ li{margin:6px 0}@media(max-width:700px){main{margin:0;padding:22px;border-radius
 musicmap improve --seed 42
 musicmap predict --track-id 704
 musicmap neighbors --track-id 704 --k 5
-python -m pytest -q --junitxml=/tmp/musicmap-tests.xml
-python scripts/verify_artifacts.py --test-report /tmp/musicmap-tests.xml
+python -m pytest -q --junitxml=test-report.xml
+python scripts/verify_artifacts.py --test-report test-report.xml
 jupyter lab notebooks/MusicMap.ipynb
 </code></pre>
 <p>The notebook displays the included results by default; set RUN_TRAINING = True to recompute. &quot;musicmap app&quot; starts an interactive demo in the browser. The examples use held-out test track 704; demonstration examples are not a new evaluation. The included saved classifiers require scikit-learn 1.8.0. Own-audio extraction requires a sample rate of at least 11,025 Hz; lower-rate files receive conversion guidance rather than being silently resampled. FFmpeg and ffprobe enable decoding of M4A/AAC files unsupported by the default decoder. No GPU or benchmark audio download is needed.</p>

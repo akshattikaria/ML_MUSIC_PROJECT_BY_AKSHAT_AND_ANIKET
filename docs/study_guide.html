@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MusicMap Study Guide</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root { --ink:#1b2b38; --accent:#255f85; --teal:#2f8f7c; --soft:#eef4f7; --line:#d6e1e7; --warn:#b5651d; --warnbg:#fdf3e7; --good:#e8f5f1; }
+* { box-sizing: border-box; }
+body { font-family: "Inter","Segoe UI","Helvetica Neue",Arial,sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.55; margin: 0; }
+h1 { font-size: 22pt; color: var(--accent); margin: 0 0 6px; letter-spacing: -0.5px; break-before: page; }
+h1.first { break-before: auto; }
+h1 .num { color: var(--teal); margin-right: 8px; }
+h2 { font-size: 13.5pt; color: var(--accent); margin: 18px 0 6px; break-after: avoid; }
+h3 { font-size: 11pt; margin: 14px 0 4px; break-after: avoid; }
+p { margin: 5px 0 8px; }
+ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+li { margin: 2px 0; }
+code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 9pt; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+pre { font-family: "JetBrains Mono", Consolas, monospace; font-size: 8.8pt; background: #f4f7f9; border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; white-space: pre-wrap; break-inside: avoid; margin: 6px 0 10px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.2pt; break-inside: avoid; }
+th { background: var(--accent); color: white; text-align: left; padding: 5px 7px; font-weight: 600; }
+td { padding: 4px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #f7fafb; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--good) !important; font-weight: 600; }
+.box { border-left: 4px solid var(--accent); background: var(--soft); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0 12px; break-inside: avoid; }
+.box.key { border-color: var(--teal); background: var(--good); }
+.box.warn { border-color: var(--warn); background: var(--warnbg); }
+.box .t { font-weight: 700; display: block; margin-bottom: 2px; }
+.say { border: 1.5px dashed var(--teal); border-radius: 6px; padding: 7px 11px; margin: 8px 0 12px; background: #fbfefd; break-inside: avoid; }
+.say::before { content: "Say it like this"; display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: 1px; color: var(--teal); font-weight: 700; margin-bottom: 2px; }
+figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 92mm; }
+figure.small img { max-height: 70mm; }
+figcaption { font-size: 8.8pt; color: #4b5d6a; margin-top: 3px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cols > div { break-inside: avoid; }
+.qa { break-inside: avoid; margin: 0 0 10px; padding: 7px 10px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.qa .q { font-weight: 700; color: var(--accent); }
+.qa .q::before { content: "Q" counter(q) ". "; counter-increment: q; color: var(--teal); }
+.qa .a { margin-top: 3px; }
+.qa .tip { font-size: 9pt; color: #5b6b76; margin-top: 3px; }
+.qa .tip::before { content: "Follow-up trap: "; font-weight: 700; color: var(--warn); }
+body { counter-reset: q; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+.cover .kicker { color: var(--teal); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 10pt; }
+.cover h1 { font-size: 40pt; break-before: auto; margin: 6px 0; }
+.cover .sub { font-size: 15pt; color: #3b5568; margin-bottom: 26px; }
+.cover .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 24px; }
+.stat { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.stat b { display: block; font-size: 19pt; color: var(--accent); }
+.stat span { font-size: 8.8pt; color: #4b5d6a; }
+.toc { columns: 2; font-size: 10pt; }
+.toc div { margin: 2px 0; }
+.small { font-size: 9pt; color: #4b5d6a; }
+svg text { font-family: "Inter","Segoe UI",Arial,sans-serif; }
+.pill { display:inline-block; background: var(--soft); border-radius: 10px; padding: 0 7px; font-size: 8.8pt; margin: 1px 2px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="kicker">Study guide · ML laboratory project · VJTI</div>
+  <h1>MusicMap</h1>
+  <div class="sub" style="margin-bottom:6px">Music genre classification and pattern discovery using machine learning. What the project does, how it works, and how to defend it in your viva.</div>
+  <div style="font-size:12pt;color:#3b5568;margin-bottom:20px">Akshat Tikaria (241070005) · Aniket Shinde (171070977)</div>
+  <div class="stats">
+    <div class="stat"><b>8,000</b><span>songs from FMA-small, 8 genres</span></div>
+    <div class="stat"><b>518</b><span>audio descriptors per song</span></div>
+    <div class="stat"><b>50.4%</b><span>test accuracy (chance = 12.5%)</span></div>
+    <div class="stat"><b>80.4%</b><span>right genre in top 3 guesses</span></div>
+  </div>
+  <div class="toc">
+    <div>1 · The project in one page</div>
+    <div>2 · The data: songs as numbers</div>
+    <div>3 · The pipeline, end to end</div>
+    <div>4 · Core idea: honest evaluation</div>
+    <div>5 · Preprocessing</div>
+    <div>6 · The seven models</div>
+    <div>7 · Ensembles: voting and stacking</div>
+    <div>8 · Metrics and statistics</div>
+    <div>9 · Results, read correctly</div>
+    <div>10 · Which features matter</div>
+    <div>11 · Pattern discovery: PCA, K-means, similar songs</div>
+    <div>12 · Running the project</div>
+    <div>13 · Limitations and future work</div>
+    <div>14 · Viva questions and model answers</div>
+    <div>15 · Cheat sheet and glossary</div>
+  </div>
+  <p class="small" style="margin-top:28px">All numbers in this guide come from the included v2 run (seed 42, 3-fold artist-grouped CV, Python 3.13, scikit-learn 1.8). If you re-run the experiment, check <code>reports/model_comparison.csv</code> for your own numbers.</p>
+</section>
+
+<!-- 1 -->
+<h1><span class="num">1</span>The project in one page</h1>
+
+<p><b>The question.</b> Can a computer listen to a 30-second music clip and say which genre it belongs to? And can it find songs that <i>sound</i> similar?</p>
+
+<p><b>What we actually do.</b> We don't feed raw audio to the computer. Each song in the FMA-small dataset has already been converted into <b>518 numbers</b> that describe its sound: timbre, pitch content, loudness, brightness, noisiness. Machine-learning models learn the link between these 518 numbers and the song's genre from 6,400 example songs, and are then tested on songs by <b>artists they have never seen</b>.</p>
+
+<div class="cols">
+<div>
+<h3>Part A: Classification (supervised)</h3>
+<ul>
+<li>Train 7 kinds of model: Decision Tree, KNN, SVM, ANN, Logistic Regression, Extra Trees, Gradient Boosting.</li>
+<li>Combine them in two <b>ensembles</b> (soft voting and stacking).</li>
+<li>Pick the best one honestly, using validation data, then test once.</li>
+<li>Winner: <b>Stacked Ensemble</b>, 50.4% accuracy, 0.499 macro F1.</li>
+</ul>
+</div>
+<div>
+<h3>Part B: Discovery (unsupervised)</h3>
+<ul>
+<li><b>PCA</b> squeezes 518 numbers to 2 to draw a "music map".</li>
+<li><b>K-means</b> groups songs into 8 clusters without being told any genre.</li>
+<li><b>Nearest neighbours</b> find the 5 most similar-sounding songs.</li>
+<li><b>Permutation importance</b> shows that timbre (MFCC) matters most.</li>
+</ul>
+</div>
+</div>
+
+<div class="say">MusicMap classifies songs into eight genres from 518 precomputed audio features of the FMA-small dataset. I compared seven classic machine-learning models under a strict, artist-disjoint, leakage-free protocol and combined them in a stacked ensemble, which reached 50.4% test accuracy, four times chance, with the right genre in the top three guesses 80% of the time. I also used PCA, K-means and nearest-neighbour search to explore how songs relate by sound, and permutation importance showed that timbre features (MFCCs) carry the most genre information.</div>
+
+<h2>Why is 50% a good result and not a bad one?</h2>
+<ul>
+<li>There are <b>8</b> balanced genres, so random guessing gets <b>12.5%</b>. We are 4× better.</li>
+<li>The test songs are by <b>new artists</b>. The model can't cheat by recognising a singer's voice.</li>
+<li>Genres overlap. A Folk song and an International song can sound alike. That's why <b>top-3 accuracy is 80%</b>.</li>
+<li>The input is only <b>summary statistics</b> (averages and spreads over time). Melody, rhythm patterns and lyrics are lost.</li>
+<li>Very different algorithms all land between 47% and 51%. This means the <i>features</i> are now the limit, not the model.</li>
+</ul>
+
+<h2>The project's journey (three runs)</h2>
+<table>
+<tr><th>Run</th><th>What changed</th><th class="n">Chosen model</th><th class="n">Test accuracy</th></tr>
+<tr><td>Original</td><td>4 models, tuned on the validation set only</td><td class="n">SVM</td><td class="n">49.13%</td></tr>
+<tr><td>First improvement</td><td>Artist-grouped CV, quantile scaling, ANN seeds, Extra Trees</td><td class="n">ANN</td><td class="n">47.25%</td></tr>
+<tr class="hl"><td>v2 (current)</td><td>+ Logistic Regression, LightGBM, soft-voting and stacked ensembles, probabilities, statistics, audio input, app</td><td class="n">Stacked Ensemble</td><td class="n">50.38%</td></tr>
+</table>
+<div class="box warn"><span class="t">Be honest about this in the viva</span>The +1.25 point gain over the original is <b>not statistically significant</b> (McNemar p = 0.378). The +3.13 point gain over the first improvement <b>is</b> significant (p = 0.037). Say this before the professor asks. Honesty about limitations earns marks.</div>
+
+<!-- 2 -->
+<h1><span class="num">2</span>The data: turning songs into numbers</h1>
+
+<h2>FMA-small</h2>
+<p>FMA (Free Music Archive) is a public research dataset by Defferrard, Benzi, Vandergheynst and Bresson (ISMIR 2017). The <b>small</b> subset has <b>8,000 clips of 30 seconds</b>, exactly <b>1,000 per genre</b>:</p>
+<p><span class="pill">Electronic</span><span class="pill">Experimental</span><span class="pill">Folk</span><span class="pill">Hip-Hop</span><span class="pill">Instrumental</span><span class="pill">International</span><span class="pill">Pop</span><span class="pill">Rock</span></p>
+<p>We only download the 342 MiB <b>metadata</b> archive, which contains precomputed audio features. The 7.2 GiB audio archive is never needed. The download is verified with the published SHA-1 checksum.</p>
+
+<table>
+<tr><th>Split</th><th class="n">Songs</th><th class="n">Per genre</th><th>Used for</th></tr>
+<tr><td>Training</td><td class="n">6,400</td><td class="n">800</td><td>Learning and tuning (cross-validation), learning ensemble weights</td></tr>
+<tr><td>Validation</td><td class="n">800</td><td class="n">100</td><td>Choosing the champion model</td></tr>
+<tr><td>Test</td><td class="n">800</td><td class="n">100</td><td>The final exam, used once</td></tr>
+</table>
+<p>The official split is <b>artist-disjoint</b>: no artist appears in two splits (we check this; overlap = 0 for every pair).</p>
+
+<h2>How audio becomes 518 numbers</h2>
+<svg viewBox="0 0 720 150" width="100%">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#255f85"/></marker></defs>
+  <g font-size="11">
+  <rect x="5" y="40" width="120" height="70" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="65" y="68" text-anchor="middle" font-weight="700">30 s audio</text><text x="65" y="86" text-anchor="middle">waveform</text>
+  <line x1="125" y1="75" x2="160" y2="75" stroke="#255f85" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="162" y="40" width="150" height="70" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="237" y="62" text-anchor="middle" font-weight="700">Cut into frames</text><text x="237" y="80" text-anchor="middle">~2,600 frames</text><text x="237" y="96" text-anchor="middle">(2048 samples, hop 512)</text>
+  <line x1="312" y1="75" x2="347" y2="75" stroke="#255f85" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="349" y="30" width="170" height="90" rx="8" fill="#e8f5f1" stroke="#2f8f7c"/>
+  <text x="434" y="52" text-anchor="middle" font-weight="700">74 values per frame</text><text x="434" y="70" text-anchor="middle">20 MFCC, 12+12+12 chroma,</text><text x="434" y="86" text-anchor="middle">7 contrast, 6 tonnetz,</text><text x="434" y="102" text-anchor="middle">5 single spectral values</text>
+  <line x1="519" y1="75" x2="554" y2="75" stroke="#255f85" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="556" y="30" width="158" height="90" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="635" y="52" text-anchor="middle" font-weight="700">7 statistics over time</text><text x="635" y="70" text-anchor="middle">mean, std, skew, kurtosis,</text><text x="635" y="86" text-anchor="middle">median, min, max</text><text x="635" y="106" text-anchor="middle" font-weight="700" fill="#255f85">74 × 7 = 518</text>
+  </g>
+</svg>
+
+<table>
+<tr><th>Feature family</th><th class="n">Columns</th><th>What it describes (plain words)</th></tr>
+<tr><td><b>MFCC</b> (mel-frequency cepstral coefficients)</td><td class="n">140</td><td><b>Timbre</b>, the "colour" of the sound: what makes a guitar sound different from a piano playing the same note. The most important family here.</td></tr>
+<tr><td>Chroma STFT / CQT / CENS</td><td class="n">84 each</td><td>How much energy falls on each of the 12 musical notes (C, C#, D, …). Captures harmony and chords. Three different calculation methods.</td></tr>
+<tr><td><b>Spectral contrast</b></td><td class="n">49</td><td>Difference between peaks and valleys in 7 frequency bands. Clean acoustic sound vs dense, noisy production.</td></tr>
+<tr><td>Tonnetz</td><td class="n">42</td><td>Tonal centroid: harmonic relationships (fifths, thirds) in 6 dimensions.</td></tr>
+<tr><td>RMSE (RMS energy)</td><td class="n">7</td><td>Loudness / energy of the signal.</td></tr>
+<tr><td>Spectral centroid</td><td class="n">7</td><td>"Centre of mass" of the spectrum: <b>brightness</b>.</td></tr>
+<tr><td>Spectral bandwidth</td><td class="n">7</td><td>How spread out the frequencies are around the centroid.</td></tr>
+<tr><td>Spectral rolloff</td><td class="n">7</td><td>Frequency below which most (85%) of the energy lies.</td></tr>
+<tr><td>ZCR (zero-crossing rate)</td><td class="n">7</td><td>How often the waveform crosses zero: <b>noisiness</b> or percussiveness.</td></tr>
+</table>
+
+<div class="box"><span class="t">Reading a column name</span><code>mfcc__mean__01</code> = the <b>mean over time</b> of the <b>1st MFCC coefficient</b>. <code>spectral_contrast__median__02</code> = the median of the 2nd contrast band. The format is always <i>family__statistic__index</i>.</div>
+
+<h3>How MFCCs are computed (in case they ask)</h3>
+<ol>
+<li>Take a short frame of audio and compute its spectrum with the Fourier transform (FFT).</li>
+<li>Group frequencies into bands on the <b>mel scale</b>, which matches how humans hear: more detail at low pitch, less at high pitch.</li>
+<li>Take the <b>log</b> of each band's energy, because loudness perception is logarithmic.</li>
+<li>Apply a <b>discrete cosine transform</b> (DCT). The first ~20 coefficients summarise the <i>shape</i> of the spectrum, which is the timbre.</li>
+</ol>
+
+<div class="box key"><span class="t">Leakage guard</span>Only the 518 audio numbers go into the models. Title, artist, album, track ID, genre and split are stored separately. The code rejects any column that is not an audio feature.</div>
+
+<!-- 3 -->
+<h1><span class="num">3</span>The pipeline, end to end</h1>
+
+<svg viewBox="0 0 720 430" width="100%">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#255f85"/></marker></defs>
+  <g font-size="11">
+  <rect x="10" y="10" width="700" height="42" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="360" y="28" text-anchor="middle" font-weight="700">① Prepare data · musicmap prepare</text>
+  <text x="360" y="44" text-anchor="middle">download metadata → verify SHA-1 → keep 8,000 FMA-small tracks → join features + labels by track ID</text>
+  <line x1="360" y1="52" x2="360" y2="70" stroke="#255f85" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="10" y="72" width="700" height="58" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="360" y="90" text-anchor="middle" font-weight="700">② Tune each model family with 3-fold artist-grouped CV (training split only)</text>
+  <text x="360" y="106" text-anchor="middle">56 configurations × 3 folds = 168 fits, run in parallel</text>
+  <text x="360" y="121" text-anchor="middle">keep the best configuration per family + its out-of-fold (OOF) probabilities</text>
+  <line x1="360" y1="130" x2="360" y2="148" stroke="#255f85" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="10" y="150" width="700" height="42" rx="8" fill="#e8f5f1" stroke="#2f8f7c"/>
+  <text x="360" y="168" text-anchor="middle" font-weight="700">③ Build ensembles from OOF probabilities (training split only)</text>
+  <text x="360" y="184" text-anchor="middle">soft voting: greedy weight selection · stacking: logistic-regression meta-learner</text>
+  <line x1="360" y1="192" x2="360" y2="210" stroke="#255f85" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="10" y="212" width="700" height="42" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="360" y="230" text-anchor="middle" font-weight="700">④ Fit every candidate on all 6,400 training songs → score on 800 validation songs</text>
+  <text x="360" y="246" text-anchor="middle">champion = highest validation macro F1 → Stacked Ensemble (0.5912)</text>
+  <line x1="360" y1="254" x2="360" y2="272" stroke="#255f85" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="10" y="274" width="700" height="34" rx="8" fill="#fdf3e7" stroke="#b5651d"/>
+  <text x="360" y="296" text-anchor="middle" font-weight="700">🔒 Write selection.json. Only now may the program ask for test data (enforced by an automated test)</text>
+  <line x1="360" y1="308" x2="360" y2="326" stroke="#255f85" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="10" y="328" width="700" height="42" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="360" y="346" text-anchor="middle" font-weight="700">⑤ Refit on training + validation (7,200 songs) → predict the 800 test songs once</text>
+  <text x="360" y="362" text-anchor="middle">accuracy, macro F1, top-3, log-loss, bootstrap interval, McNemar vs earlier runs</text>
+  <line x1="360" y1="370" x2="360" y2="388" stroke="#255f85" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="10" y="390" width="345" height="36" rx="8" fill="#e8f5f1" stroke="#2f8f7c"/>
+  <text x="182" y="412" text-anchor="middle" font-weight="700">⑥ Discovery: PCA · K-means · neighbours · importance</text>
+  <rect x="365" y="390" width="345" height="36" rx="8" fill="#e8f5f1" stroke="#2f8f7c"/>
+  <text x="537" y="412" text-anchor="middle" font-weight="700">⑦ Reports: Word/HTML/MD · figures · README · slides</text>
+  </g>
+</svg>
+
+<p>One command runs steps ②–⑦: <code>musicmap improve --seed 42</code> (about 20 minutes on 2 CPU cores).</p>
+
+<h2>Where each step lives in the code</h2>
+<table>
+<tr><th>File</th><th>Responsibility</th></tr>
+<tr><td><code>data.py</code></td><td>Download, checksum verification, chunked CSV reading, alignment and leakage checks</td></tr>
+<tr><td><code>experiment.py</code></td><td>The original (legacy) protocol and shared helpers such as metrics and basic models</td></tr>
+<tr><td><code>improvement.py</code></td><td>The v2 experiment: search space, grouped CV, OOF, ensembles, selection lock, test, statistics</td></tr>
+<tr><td><code>discovery.py</code></td><td>PCA map, K-means, permutation importance, nearest songs, all figures</td></tr>
+<tr><td><code>reporting.py</code></td><td>Writes the report (MD/HTML/DOCX), slide outline and README numbers from saved results</td></tr>
+<tr><td><code>audio.py</code></td><td>Extracts the same 518 features from your own MP3/WAV with librosa</td></tr>
+<tr><td><code>app.py</code> / <code>cli.py</code></td><td>Streamlit demo / command-line commands</td></tr>
+</table>
+
+<!-- 4 -->
+<h1><span class="num">4</span>Core idea: honest evaluation</h1>
+<p>The most important idea in this project is not a model. It is <b>making sure the score is real</b>. An ML score is only meaningful if the model is tested on data that played <b>no part</b> in building it. Information sneaking from the test data into training is called <b>data leakage</b>.</p>
+
+<h2>Leak 1: the same artist on both sides</h2>
+<p>Songs by the same artist share voice, instruments, recording studio and mixing. If artist X is in both training and test, the model can score well by recognising <i>the artist</i> rather than <i>the genre</i>. That inflates accuracy, and the model then fails on new artists.</p>
+<div class="box key"><span class="t">Fix</span>Use FMA's official <b>artist-disjoint</b> split, and inside training use <b>StratifiedGroupKFold</b> with artist ID as the group. All of an artist's songs stay in the same fold. "Stratified" keeps the genre mix balanced in every fold.</div>
+
+<h2>Leak 2: preprocessing on all the data</h2>
+<p>If you compute the mean and standard deviation for scaling using <i>all</i> songs, test-set statistics leak into training. Every transformation (imputer, scaler, feature selector, PCA) is therefore inside a scikit-learn <b>Pipeline</b>, which is re-fitted on the training part of every fold. An automated test adds 1,000,000 to the held-out rows and checks that the learned medians don't change.</p>
+
+<h2>Leak 3: choosing the model by test score</h2>
+<p>If you try 50 models and report whichever does best on the test set, you have tuned to the test set, and the score is optimistic. The project uses three separate levels:</p>
+<svg viewBox="0 0 720 120" width="100%">
+  <g font-size="11">
+  <rect x="5" y="15" width="230" height="90" rx="8" fill="#eef4f7" stroke="#255f85"/>
+  <text x="120" y="36" text-anchor="middle" font-weight="700">Training (6,400)</text>
+  <text x="120" y="54" text-anchor="middle">3-fold artist-grouped CV</text>
+  <text x="120" y="70" text-anchor="middle">→ best settings per family</text>
+  <text x="120" y="86" text-anchor="middle">→ ensemble weights</text>
+  <rect x="245" y="15" width="230" height="90" rx="8" fill="#e8f5f1" stroke="#2f8f7c"/>
+  <text x="360" y="36" text-anchor="middle" font-weight="700">Validation (800)</text>
+  <text x="360" y="54" text-anchor="middle">compare 7 families + 2 ensembles</text>
+  <text x="360" y="70" text-anchor="middle">→ choose ONE champion</text>
+  <text x="360" y="86" text-anchor="middle">→ lock it in selection.json</text>
+  <rect x="485" y="15" width="230" height="90" rx="8" fill="#fdf3e7" stroke="#b5651d"/>
+  <text x="600" y="36" text-anchor="middle" font-weight="700">Test (800)</text>
+  <text x="600" y="54" text-anchor="middle">used exactly once</text>
+  <text x="600" y="70" text-anchor="middle">→ report the score</text>
+  <text x="600" y="86" text-anchor="middle">never changes any choice</text>
+  </g>
+</svg>
+<p>That is why the champion is the Stacked Ensemble (50.38%) even though the Soft-voting Ensemble scored slightly higher on test (50.75%). Switching to it <i>because of the test score</i> would be cheating.</p>
+
+<h2>What is K-fold cross-validation?</h2>
+<p>Split the training data into K = 3 parts. Train on 2 parts, evaluate on the 3rd, and rotate so every part is evaluated once. Average the 3 scores. This uses all 6,400 songs for evaluation and is far more reliable than a single small split. The standard deviation across folds shows how stable a model is.</p>
+<table>
+<tr><th>Fold</th><th>Train on</th><th>Evaluate on</th></tr>
+<tr><td>1</td><td>parts B + C</td><td>part A</td></tr>
+<tr><td>2</td><td>parts A + C</td><td>part B</td></tr>
+<tr><td>3</td><td>parts A + B</td><td>part C</td></tr>
+</table>
+
+<div class="box warn"><span class="t">One honest caveat</span>The official test set was already seen when the original project ran. The v2 numbers are therefore an <b>"extended benchmark comparison"</b>, not a brand-new unseen confirmation. A fresh set of new artists would be needed for that. The report states this openly.</div>
+
+<!-- 5 -->
+<h1><span class="num">5</span>Preprocessing</h1>
+<p>Every candidate model is one pipeline:</p>
+<pre>median imputation → remove constant columns → scaling (standard OR quantile) → [optional: ANOVA top-k OR PCA] → classifier</pre>
+
+<table>
+<tr><th>Step</th><th>What it does</th><th>Why</th></tr>
+<tr><td>Median imputation</td><td>Fills missing values with the training median</td><td>The prepared data has no missing values, but your own audio can produce some (e.g. kurtosis of a constant signal).</td></tr>
+<tr><td>VarianceThreshold</td><td>Drops columns that never change</td><td>A constant column carries no information.</td></tr>
+<tr><td><b>StandardScaler</b></td><td>z = (x − mean) / std</td><td>Features have very different ranges (centroid in Hz ≈ thousands; chroma ≈ 0–1). Distance-based models (KNN, SVM) and neural networks would otherwise be dominated by the big numbers.</td></tr>
+<tr><td><b>QuantileTransformer</b></td><td>Maps each feature's ranks to a normal (bell-curve) distribution</td><td>Statistics like kurtosis and max have extreme outliers. Ranks are robust to outliers. The SVM, ANN and LR all chose quantile scaling.</td></tr>
+<tr><td><b>ANOVA SelectKBest</b></td><td>Keeps the k features whose class means differ most (F statistic)</td><td>Removes noisy features. The best SVM uses the top 256; the best KNN uses the top 128.</td></tr>
+<tr><td>PCA (optional)</td><td>Compresses to 64 directions of highest variance</td><td>Tested for KNN. It lost to ANOVA selection because PCA ignores genre labels.</td></tr>
+</table>
+<div class="box"><span class="t">Why scale for trees too?</span>Trees (Decision Tree, Extra Trees, LightGBM) split on thresholds, so scaling doesn't change them. We keep one pipeline shape for simplicity. It is harmless.</div>
+
+<!-- 6 -->
+<h1><span class="num">6</span>The seven models</h1>
+<p>For each model: the intuition, the key knobs (hyperparameters), what CV chose, and its result. CV = 3-fold artist-grouped macro F1 on training; Val = validation macro F1; Test = test accuracy.</p>
+
+<h2>1. Decision Tree</h2>
+<p><b>Idea:</b> a flowchart of yes/no questions ("is mfcc_mean_01 &gt; −120?"). Each split is chosen to make the groups purer (lower <b>Gini impurity</b> = 1 − Σ pₖ²). <b>Knobs:</b> max_depth, min_samples_leaf. <b>Chosen:</b> depth 8, leaf ≥ 5. <b>Result:</b> CV 0.348 · Val 0.384 · Test 37.3%. Easy to read but high variance: one small change in the data gives a very different tree.</p>
+
+<h2>2. K-Nearest Neighbours (KNN)</h2>
+<p><b>Idea:</b> find the k most similar training songs and let them vote, with closer songs getting more votes (inverse-distance weighting). There is no real "training". <b>Knobs:</b> k, scaling, feature subset. <b>Chosen:</b> k = 15, standard scaling, ANOVA top 128. <b>Result:</b> CV 0.423 · Val 0.494 · Test 38.3%. It suffers from the <b>curse of dimensionality</b>: in hundreds of dimensions, all distances look alike. That is why removing features helped it a lot (0.36 → 0.42).</p>
+
+<h2>3. Support Vector Machine (RBF kernel)</h2>
+<p><b>Idea:</b> find the boundary with the <b>widest margin</b> between classes. The <b>RBF kernel</b> K(x,y) = exp(−γ‖x−y‖²) lets it draw curved boundaries by implicitly working in an infinite-dimensional space (the <b>kernel trick</b>). <b>C</b> trades margin width for training errors (small C = smoother, more regularised). For 8 classes, scikit-learn trains one-vs-one classifiers (28 pairs). <b>Probabilities</b> come from <b>Platt scaling</b> (a logistic fit on the SVM scores). <b>Chosen:</b> quantile scaling, ANOVA top 256, C = 1, γ = "scale". <b>Result:</b> CV 0.541 (best single CV) · Val 0.558 · Test 49.8% (best single model on test).</p>
+
+<h2>4. Artificial Neural Network (MLP)</h2>
+<p><b>Idea:</b> layers of neurons; each computes a weighted sum then ReLU (max(0, z)). The output layer gives softmax probabilities. Trained by <b>backpropagation</b> with the <b>Adam</b> optimiser. <b>Regularisation:</b> L2 penalty α and <b>early stopping</b> (stop when a 10% internal holdout stops improving for 20 epochs). <b>Chosen:</b> one hidden layer of 512 units, α = 1.0 (strong), learning rate 0.0003, quantile scaling. Retrained with <b>5 seeds (42–46)</b> and probabilities averaged, so no lucky seed is cherry-picked. <b>Result:</b> CV 0.524 (5-seed) · Val 0.569 · Test 48.6%.</p>
+<table>
+<tr><th>Seed</th><th class="n">42</th><th class="n">43</th><th class="n">44</th><th class="n">45</th><th class="n">46</th><th class="n">Average of 5</th></tr>
+<tr><td>Validation macro F1</td><td class="n">0.557</td><td class="n">0.551</td><td class="n">0.535</td><td class="n">0.542</td><td class="n">0.566</td><td class="n"><b>0.569</b></td></tr>
+</table>
+<p class="small">The average beats every single seed. That is ensembling in miniature.</p>
+
+<h2>5. Logistic Regression (multinomial)</h2>
+<p><b>Idea:</b> a linear score per genre (w·x + b) turned into probabilities with softmax. It is trained by minimising log-loss with an L2 penalty (C = inverse strength). <b>Chosen:</b> C = 0.003 (strong regularisation), quantile scaling. <b>Result:</b> CV 0.512 · Val 0.534 · Test 46.9%. It is the <b>linear baseline</b>: nonlinear models only beat it by about 3 points, so most of the separable signal is fairly linear.</p>
+
+<h2>6. Extra Trees (Extremely Randomised Trees)</h2>
+<p><b>Idea:</b> 500 trees, each grown with <b>random split thresholds</b> and a random 30% of features per split. Their votes are averaged. Averaging many noisy trees reduces <b>variance</b> (a similar idea to Random Forest, but even more random and faster). <b>Result:</b> CV 0.501 · Val 0.547 · Test 48.3%.</p>
+
+<h2>7. Gradient Boosting (LightGBM)</h2>
+<p><b>Idea:</b> build trees <b>one after another</b>. Each new small tree is fitted to the remaining errors (the gradient of the log-loss) of the ensemble so far. A small learning rate (0.03) makes each step cautious. Row subsampling (80%) and feature subsampling (40%) plus L2 regularisation prevent overfitting. LightGBM grows trees leaf-wise using histogram bins, which makes it fast. <b>Chosen:</b> 500 trees, 15 leaves each. <b>Result:</b> CV 0.539 · Val <b>0.587</b> (best single on validation) · Test 47.0%.</p>
+<div class="box"><span class="t">Bagging vs boosting (common question)</span><b>Bagging</b> (Extra Trees, Random Forest) trains trees <i>independently</i> and averages them, which reduces variance. <b>Boosting</b> (LightGBM) trains trees <i>sequentially</i>, each correcting the last, which reduces bias. Boosting is usually more accurate but easier to overfit.</div>
+
+<h2>Baseline: Dummy classifier</h2>
+<p>Always predicts the most common training genre. 12.5% accuracy, macro F1 0.028. Any real model must beat this.</p>
+
+<!-- 7 -->
+<h1><span class="num">7</span>Ensembles: voting and stacking</h1>
+<p><b>Core intuition:</b> if several models are each right about half the time but make <i>different</i> mistakes, averaging their opinions cancels some mistakes. It is the "wisdom of crowds". An SVM (geometry), boosted trees (rules) and a neural net (learned features) disagree in useful ways.</p>
+
+<h2>Step 0: out-of-fold (OOF) predictions</h2>
+<p>To learn how to combine models, we need each model's predictions on songs it did <b>not</b> train on. Cross-validation gives this for free. Each of the 6,400 training songs is predicted exactly once, by the fold model that didn't see it. The result is an honest 6,400 × 8 table of probabilities per model, and it uses <b>no validation or test data</b>.</p>
+
+<h2>Ensemble A: soft voting with greedy selection (Caruana et al., 2004)</h2>
+<ol>
+<li>Start with an empty ensemble.</li>
+<li>Each round, try adding each model (repeats allowed). Keep the one that makes the averaged OOF probabilities score the best mean fold macro F1.</li>
+<li>Run 25 rounds and keep the best prefix (here 21 rounds).</li>
+<li>Weight = how many times the model was picked ÷ rounds.</li>
+</ol>
+<table>
+<tr><th>Member</th><th class="n">Weight</th><th>Member</th><th class="n">Weight</th></tr>
+<tr><td>SVM (RBF)</td><td class="n">29%</td><td>Gradient Boosting</td><td class="n">19%</td></tr>
+<tr><td>ANN (MLP)</td><td class="n">24%</td><td>KNN</td><td class="n">5%</td></tr>
+<tr><td>Extra Trees</td><td class="n">19%</td><td>Logistic Regression</td><td class="n">5%</td></tr>
+</table>
+<p>Prediction: final probability = Σ weightᵢ × probabilityᵢ, then pick the largest. The Decision Tree got weight 0, so the method drops useless members automatically.</p>
+
+<h2>Ensemble B: stacking (the champion)</h2>
+<p>Instead of fixed weights, train a <b>second-level model</b> (the <i>meta-learner</i>) that takes all members' predictions as input.</p>
+<ul>
+<li>Input: log-probabilities of 7 models × 8 genres = <b>56 numbers</b> per song (from the OOF table).</li>
+<li>Meta-learner: multinomial logistic regression. Its strength C = 0.01 was chosen by an inner grouped CV over the OOF table.</li>
+<li>It can learn things like "trust the SVM's Hip-Hop opinion but LightGBM's Electronic opinion".</li>
+<li>At test time: members (refitted on 7,200 songs) → 56 numbers → meta-learner → final probabilities.</li>
+</ul>
+
+<h2>A worked example (test song #1, actually Rock)</h2>
+<table>
+<tr><th>Genre</th><th class="n">Pop</th><th class="n">Experimental</th><th class="n">Rock</th><th class="n">Hip-Hop</th><th class="n">International</th><th class="n">others</th></tr>
+<tr><td>Stacked probability</td><td class="n"><b>39%</b></td><td class="n">19%</td><td class="n">18%</td><td class="n">10%</td><td class="n">8%</td><td class="n">6%</td></tr>
+</table>
+<p>The prediction is Pop, which is wrong. But Rock is 3rd, so this counts as a top-3 hit. The confidence is only 39%, so the app would flag it as uncertain. This is exactly the behaviour the confidence chart in section 9 measures.</p>
+
+<h2>Did it help?</h2>
+<table>
+<tr><th>Model</th><th class="n">Val macro F1</th><th class="n">Test acc.</th><th class="n">Test macro F1</th></tr>
+<tr><td>Best single on validation (LightGBM)</td><td class="n">0.587</td><td class="n">47.0%</td><td class="n">0.471</td></tr>
+<tr><td>Best single on test (SVM)</td><td class="n">0.558</td><td class="n">49.8%</td><td class="n">0.493</td></tr>
+<tr><td>Soft-voting Ensemble</td><td class="n">0.582</td><td class="n">50.8%</td><td class="n">0.503</td></tr>
+<tr class="hl"><td>Stacked Ensemble (champion)</td><td class="n">0.591</td><td class="n">50.4%</td><td class="n">0.499</td></tr>
+</table>
+<p>Both ensembles beat every single model on test, and they are more <b>stable</b>. The single-model ranking flips between validation and test (LightGBM is 1st on validation but 5th on test), while the ensembles stay on top on both. That stability is the real benefit.</p>
+
+<!-- 8 -->
+<h1><span class="num">8</span>Metrics and statistics</h1>
+
+<h2>Classification metrics (for one genre)</h2>
+<div class="cols">
+<div>
+<ul>
+<li><b>Precision</b> = TP / (TP + FP): "When I say Rock, how often am I right?"</li>
+<li><b>Recall</b> = TP / (TP + FN): "Of all Rock songs, how many did I find?"</li>
+<li><b>F1</b> = 2·P·R / (P + R): the harmonic mean, which is high only if both are high.</li>
+</ul>
+</div>
+<div>
+<p><b>Worked example: Hip-Hop on test</b><br>
+74 of 100 Hip-Hop songs found → recall 0.74.<br>
+106 songs predicted Hip-Hop, 74 correct → precision 0.698.<br>
+F1 = 2·0.698·0.74 / (0.698+0.74) = <b>0.718</b>.</p>
+</div>
+</div>
+<ul>
+<li><b>Accuracy</b> = correct / all = 403 / 800 = <b>50.38%</b>.</li>
+<li><b>Macro F1</b> = plain average of the 8 per-genre F1 scores, so every genre counts equally. This is the <b>selection metric</b>, because it punishes ignoring a hard genre.</li>
+<li><b>Top-3 accuracy</b>: correct if the true genre is among the 3 highest probabilities. 80.4%.</li>
+<li><b>Log-loss</b>: −mean log(probability given to the true genre). It rewards well-calibrated probabilities; lower is better.</li>
+</ul>
+<div class="box"><span class="t">Why is the dummy's macro F1 0.028 and not 0.125?</span>It predicts one genre for everything. That genre gets precision 0.125 and recall 1.0, so F1 = 2·0.125·1/1.125 = 0.222. The other 7 genres get F1 = 0. Average = 0.222 / 8 = <b>0.028</b>. Accuracy hides this failure; macro F1 exposes it.</div>
+
+<h2>Confusion matrix (rows = actual, columns = predicted)</h2>
+<table>
+<tr><th>actual \ predicted</th><th class="n">Elec</th><th class="n">Exp</th><th class="n">Folk</th><th class="n">HipH</th><th class="n">Instr</th><th class="n">Intl</th><th class="n">Pop</th><th class="n">Rock</th></tr>
+<tr><td>Electronic</td><td class="n"><b>61</b></td><td class="n">5</td><td class="n">0</td><td class="n">11</td><td class="n">7</td><td class="n">3</td><td class="n">7</td><td class="n">6</td></tr>
+<tr><td>Experimental</td><td class="n">6</td><td class="n"><b>29</b></td><td class="n">10</td><td class="n">4</td><td class="n">27</td><td class="n">3</td><td class="n">14</td><td class="n">7</td></tr>
+<tr><td>Folk</td><td class="n">0</td><td class="n">17</td><td class="n"><b>20</b></td><td class="n">0</td><td class="n">16</td><td class="n">20</td><td class="n">17</td><td class="n">10</td></tr>
+<tr><td>Hip-Hop</td><td class="n">12</td><td class="n">6</td><td class="n">0</td><td class="n"><b>74</b></td><td class="n">2</td><td class="n">5</td><td class="n">1</td><td class="n">0</td></tr>
+<tr><td>Instrumental</td><td class="n">0</td><td class="n">14</td><td class="n">19</td><td class="n">1</td><td class="n"><b>58</b></td><td class="n">2</td><td class="n">6</td><td class="n">0</td></tr>
+<tr><td>International</td><td class="n">6</td><td class="n">0</td><td class="n">19</td><td class="n">5</td><td class="n">2</td><td class="n"><b>60</b></td><td class="n">7</td><td class="n">1</td></tr>
+<tr><td>Pop</td><td class="n">22</td><td class="n">2</td><td class="n">11</td><td class="n">9</td><td class="n">3</td><td class="n">6</td><td class="n"><b>42</b></td><td class="n">5</td></tr>
+<tr><td>Rock</td><td class="n">2</td><td class="n">14</td><td class="n">3</td><td class="n">2</td><td class="n">6</td><td class="n">2</td><td class="n">12</td><td class="n"><b>59</b></td></tr>
+</table>
+<p>The diagonal shows correct predictions. How to read it: Experimental is often mistaken for Instrumental (27). Pop is often mistaken for Electronic (22). Folk is spread across International, Experimental, Pop and Instrumental. Hip-Hop is almost never confused with Folk or Rock.</p>
+
+<h2>Is the result statistically reliable?</h2>
+<h3>Bootstrap 95% interval</h3>
+<p>Resample the 800 test songs <i>with replacement</i> 2,000 times and recompute accuracy each time. The middle 95% of those values is <b>47.1% – 53.9%</b>. With only 800 songs, any accuracy carries about ±3.4 points of uncertainty, so differences of 1 point between models are not meaningful.</p>
+<h3>McNemar test (comparing two models on the same songs)</h3>
+<p>Ignore songs both models get right or both get wrong. Count the songs <b>only the new</b> model gets right (b) and <b>only the old</b> one gets right (c). If the models are equally good, b and c should be about equal (an exact binomial test with p = ½).</p>
+<table>
+<tr><th>Comparison</th><th class="n">only new right</th><th class="n">only old right</th><th class="n">p-value</th><th>Verdict</th></tr>
+<tr><td>v2 vs original SVM</td><td class="n">57</td><td class="n">47</td><td class="n">0.378</td><td>not significant</td></tr>
+<tr><td>v2 vs first-improvement ANN</td><td class="n">79</td><td class="n">54</td><td class="n">0.037</td><td>significant at 5%</td></tr>
+</table>
+<p>A p-value is the probability of seeing a difference at least this large <i>if the two models were really equally good</i>. Below 0.05 we call it significant.</p>
+
+<!-- 9 -->
+<h1><span class="num">9</span>Results, read correctly</h1>
+<table>
+<tr><th>Model</th><th class="n">CV F1</th><th class="n">Val F1</th><th class="n">Test acc.</th><th class="n">Test F1</th><th class="n">Top-3</th></tr>
+<tr class="hl"><td>Stacked Ensemble ★</td><td class="n">0.524</td><td class="n">0.591</td><td class="n">50.38%</td><td class="n">0.499</td><td class="n">80.4%</td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.539</td><td class="n">0.587</td><td class="n">47.00%</td><td class="n">0.471</td><td class="n">77.3%</td></tr>
+<tr><td>Soft-voting Ensemble</td><td class="n">0.554*</td><td class="n">0.582</td><td class="n">50.75%</td><td class="n">0.503</td><td class="n">79.8%</td></tr>
+<tr><td>ANN (MLP)</td><td class="n">0.524</td><td class="n">0.569</td><td class="n">48.63%</td><td class="n">0.483</td><td class="n">78.1%</td></tr>
+<tr><td>SVM (RBF)</td><td class="n">0.541</td><td class="n">0.558</td><td class="n">49.75%</td><td class="n">0.493</td><td class="n">78.9%</td></tr>
+<tr><td>Extra Trees</td><td class="n">0.501</td><td class="n">0.547</td><td class="n">48.25%</td><td class="n">0.478</td><td class="n">77.4%</td></tr>
+<tr><td>Logistic Regression</td><td class="n">0.512</td><td class="n">0.534</td><td class="n">46.88%</td><td class="n">0.467</td><td class="n">77.0%</td></tr>
+<tr><td>KNN</td><td class="n">0.423</td><td class="n">0.494</td><td class="n">38.25%</td><td class="n">0.367</td><td class="n">69.5%</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.348</td><td class="n">0.384</td><td class="n">37.25%</td><td class="n">0.368</td><td class="n">67.5%</td></tr>
+<tr><td>Dummy baseline</td><td class="n">0.028</td><td class="n">0.028</td><td class="n">12.50%</td><td class="n">0.028</td><td class="n">37.5%</td></tr>
+</table>
+<p class="small">★ chosen on validation. * slightly optimistic, because its weights were chosen on the same OOF predictions. The stacked CV value comes from a nested inner CV and is honest.</p>
+
+<h2>Three things to notice</h2>
+<ol>
+<li><b>Validation &gt; test for every trained model</b> (about 0.59 vs 0.50 F1). The official test split is simply harder (different artists, different mix). It is not a bug, and it affects all models equally.</li>
+<li><b>Rankings change between validation and test for single models</b> (LightGBM). With 800 songs, ±3 points is noise. Ensembles were the most consistent.</li>
+<li><b>Per-genre:</b> Hip-Hop (F1 0.72), Rock (0.63) and International (0.60) are easiest. Folk (0.22) and Experimental (0.31) are hardest. Hip-Hop has distinctive beats and vocals. Experimental is defined by breaking conventions. Folk overlaps with acoustic genres.</li>
+</ol>
+
+<figure><img src="../reports/figures/confusion_matrices.png" style="max-height:110mm"><figcaption>Confusion matrices for all trained models (rows sum to 100%).</figcaption></figure>
+
+<h2>Confidence matters</h2>
+<figure class="small"><img src="../reports/figures/confidence.png"><figcaption>Test accuracy by the champion's top probability.</figcaption></figure>
+<p>When the model is at least 75% sure, it is right <b>82%</b> of the time (163 songs). Below 30% sure, only <b>23%</b> (83 songs). The probabilities are meaningful, so a real app could say "I'm not sure, here are the top 3".</p>
+
+<figure class="small"><img src="../reports/figures/improvement_comparison.png"><figcaption>The same 800 test songs across the three runs.</figcaption></figure>
+
+<!-- 10 -->
+<h1><span class="num">10</span>Which features matter?</h1>
+<h2>Grouped permutation importance</h2>
+<p>Take the trained (training-only) champion and the validation songs. Shuffle <b>all columns of one feature family together</b> across songs, which destroys that family's information while keeping everything else. Measure how much macro F1 drops. Repeat 5 times and average. A bigger drop means the model relies more on that family.</p>
+<table>
+<tr><th>Family</th><th class="n">Columns</th><th class="n">F1 drop</th><th>Meaning</th></tr>
+<tr class="hl"><td>MFCC</td><td class="n">140</td><td class="n">0.259</td><td>Timbre. Dominant: without it, F1 falls from 0.59 to about 0.33.</td></tr>
+<tr><td>Spectral contrast</td><td class="n">49</td><td class="n">0.140</td><td>Clean vs dense/noisy production</td></tr>
+<tr><td>Chroma STFT</td><td class="n">84</td><td class="n">0.043</td><td>Harmony / notes</td></tr>
+<tr><td>Tonnetz</td><td class="n">42</td><td class="n">0.037</td><td>Harmonic relations</td></tr>
+<tr><td>Chroma CQT</td><td class="n">84</td><td class="n">0.037</td><td>Harmony / notes</td></tr>
+<tr><td>RMS energy</td><td class="n">7</td><td class="n">0.013</td><td>Loudness</td></tr>
+<tr><td>Chroma CENS</td><td class="n">84</td><td class="n">0.011</td><td>Smoothed harmony</td></tr>
+<tr><td>Centroid / ZCR / bandwidth / rolloff</td><td class="n">7 each</td><td class="n">≈ 0.00</td><td>Mostly redundant with MFCC</td></tr>
+</table>
+<div class="box"><span class="t">Why group-shuffle instead of one column at a time?</span>Correlated columns (e.g. the mean and median of the same MFCC) can stand in for each other. Shuffling one alone would show almost no drop. Shuffling the whole family measures what that <i>kind</i> of information is worth. Caveats: families have different sizes, and importance means <b>reliance of this model</b>, not musical cause.</div>
+<p>A separate, simple check is the one-way <b>ANOVA F</b> per single feature on training data. The top features are <code>mfcc__mean__01</code> (F = 307), <code>mfcc__median__01</code> and <code>spectral_contrast__median__02</code>. The two methods agree: timbre and contrast separate genres best. (MFCC 1 roughly tracks overall loudness and brightness of the spectrum.)</p>
+
+<figure class="small"><img src="../reports/figures/feature_importance.png"><figcaption>Feature-family permutation importance.</figcaption></figure>
+
+<!-- 11 -->
+<h1><span class="num">11</span>Pattern discovery: PCA, K-means, similar songs</h1>
+<p>This part is <b>unsupervised</b>. Genre labels are not used to fit anything; they are only used afterwards to colour plots or to measure agreement. Everything is fitted on training songs and checked on validation songs. Test songs are never used here.</p>
+
+<h2>PCA: the music map</h2>
+<p><b>Principal Component Analysis</b> finds new axes (combinations of the 518 standardised features) along which the songs vary the most. The axes are the eigenvectors of the covariance matrix. Each axis is uncorrelated with the others and captures the most remaining variance.</p>
+<ul>
+<li>The first <b>2</b> components keep <b>18.9%</b> of the variance, enough to draw a map but losing most detail.</li>
+<li>The first <b>50</b> components keep <b>71.6%</b>. These are used for clustering and similarity (less noise, faster).</li>
+</ul>
+<figure class="small"><img src="../reports/figures/pca_map.png"><figcaption>Training and validation songs on the first two principal components, coloured by genre.</figcaption></figure>
+<p>Open <code>reports/song_map.html</code> for the interactive version (hover, zoom, filter). Genres overlap heavily in 2-D, which is expected when 81% of the information is dropped.</p>
+
+<h2>K-means clustering</h2>
+<p><b>Algorithm:</b> (1) place k = 8 centres; (2) assign every song to the nearest centre; (3) move each centre to the mean of its songs; repeat until stable. The goal is to minimise the total squared distance to the centres. We use 10 random restarts.</p>
+<table>
+<tr><th>Metric</th><th class="n">Value</th><th>Meaning</th></tr>
+<tr><td>Adjusted Rand Index (ARI)</td><td class="n">0.142</td><td>Agreement of clusters with genres, corrected for chance (0 = random, 1 = perfect)</td></tr>
+<tr><td>Normalised Mutual Information (NMI)</td><td class="n">0.226</td><td>How much knowing the cluster tells you about the genre (0–1)</td></tr>
+<tr><td>Silhouette</td><td class="n">0.032</td><td>Cluster compactness and separation (−1 to 1). Near 0 means clusters touch and overlap.</td></tr>
+</table>
+<p><b>Conclusion:</b> unsupervised clusters capture <i>some</i> genre structure (well above 0) but mostly group songs by overall sound: loud and dense vs quiet and acoustic. Genre is a human cultural label, not just a sound shape, which is why supervised learning is needed.</p>
+
+<h2>Finding similar songs</h2>
+<p>Project a song into the 50-D PCA space, compute the <b>Euclidean distance</b> to every training song, and return the closest 5. The query song itself and all songs by the <b>same artist</b> are excluded, so you get real discoveries rather than the same band again. Command: <code>musicmap neighbors --track-id 704 --k 5</code>.</p>
+
+<!-- 12 -->
+<h1><span class="num">12</span>Running the project</h1>
+<p><b>Windows, the easy way:</b> install Python 3.12 (64-bit), double-click <code>setup_windows.bat</code> once (3–10 minutes), then double-click <code>run_app.bat</code> whenever you want the app. No activation needed.</p>
+<p><b>By hand</b> (any system):</p>
+<pre>py -3.12 -m venv .venv                      (Mac/Linux: python3.12 -m venv .venv)
+.\.venv\Scripts\Activate.ps1                 (Mac/Linux: source .venv/bin/activate)
+python -m pip install -r requirements.txt   (app + audio; requirements-dev.txt adds notebook + tests)</pre>
+<p>In a new terminal, activate again: the prompt must start with <code>(.venv)</code>. Use Python 3.12 or 3.13; 3.14 and newer are not supported yet.</p>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>musicmap app</code></td><td>Opens the interactive demo in the browser: pick a song, see genre probabilities and similar songs, upload your own MP3, view the map and results. <b>Best for the live demo.</b></td></tr>
+<tr><td><code>musicmap predict --track-id 704</code></td><td>Genre, confidence and top-3 for a held-out test song</td></tr>
+<tr><td><code>musicmap predict --audio song.mp3</code></td><td>Classify your own audio (experimental)</td></tr>
+<tr><td><code>musicmap neighbors --track-id 704 --k 5</code></td><td>Five most similar songs by other artists</td></tr>
+<tr><td><code>musicmap improve --seed 42</code></td><td>Re-run the whole experiment and regenerate everything (~20 min)</td></tr>
+<tr><td><code>python -m pytest -q</code></td><td>Run the 37 automated tests (needs requirements-dev.txt)</td></tr>
+<tr><td><code>jupyter lab notebooks/MusicMap.ipynb</code></td><td>The explained notebook with all outputs</td></tr>
+</table>
+<p>Example output:</p>
+<pre>track_id  title  artist  actual_genre  predicted_genre  confidence  top_3
+704       Mano De Dios  Fósforo  International  International    0.551       International 55%, Hip-Hop 24%, Pop 9%</pre>
+<div class="box"><span class="t">Demo tip</span>Track 704 is a held-out <b>test</b> song: correct, but only 55% confident, with Hip-Hop second. That makes it an honest example to talk through. In the app, keep the partition on <b>test</b> (the default) so every demo prediction is fair.</div>
+
+<h2>The automated tests protect the core ideas</h2>
+<ul>
+<li>CV folds never share an artist; every training song is held out exactly once.</li>
+<li>Preprocessing statistics come only from fitting rows (held-out rows are poisoned with +1,000,000 to prove it).</li>
+<li>Test data cannot be requested before <code>selection.json</code> exists.</li>
+<li>Ensembles average correctly, weights sum to 1, and models survive saving and loading.</li>
+<li>Bootstrap and McNemar helpers give the right answers on known cases; the audio extractor produces the exact 518-column schema.</li>
+<li><code>scripts/verify_artifacts.py</code> reloads the saved models and checks that every prediction, probability and reported metric still matches.</li>
+</ul>
+
+<!-- 13 -->
+<h1><span class="num">13</span>Limitations and future work</h1>
+<ol>
+<li><b>Summary features lose time structure.</b> Means and spreads over 30 s can't see rhythm patterns, melody or song structure. This is the main ceiling: very different models all plateau around 47–51%.</li>
+<li><b>Overlapping, subjective labels.</b> Each song has one genre, but many mix styles. Top-3 = 80% shows that many errors are near-misses.</li>
+<li><b>Reused test set.</b> It was viewed in the original project, so v2 is an extended benchmark, not a fresh confirmation.</li>
+<li><b>Small test set.</b> 800 songs gives ±3.4-point uncertainty, so small differences are not significant.</li>
+<li><b>Finite hyperparameter search.</b> Grids were kept laptop-friendly. The stacker's C landed at the edge of its grid (0.01), so a lower value might be slightly better.</li>
+<li><b>Own-audio extraction is approximate.</b> Modern librosa versions differ slightly from the 2017 feature code.</li>
+<li><b>Importance is not causation.</b> It describes one model on one validation set.</li>
+</ol>
+<h2>Future work (good answers to "what next?")</h2>
+<ul>
+<li>Learn from <b>mel-spectrograms with a CNN</b>, or use <b>pretrained audio embeddings</b> (VGGish, PANNs, CLAP, MERT) that capture time structure.</li>
+<li>Scale up to <b>FMA-medium</b> (25,000 tracks, 16 genres) or multi-label genres.</li>
+<li>Collect a <b>fresh artist-disjoint test set</b> for independent confirmation.</li>
+<li>Probability calibration and an "I'm not sure" option that abstains below a confidence threshold.</li>
+</ul>
+
+<!-- 14 -->
+<h1><span class="num">14</span>Viva questions and model answers</h1>
+<p class="small">Read the answer, then try saying it in your own words without looking. "Follow-up traps" are the next question a sharp examiner may ask.</p>
+
+<h2>A. Project and data</h2>
+<div class="qa"><div class="q">What is your project about, in two sentences?</div><div class="a">It classifies 30-second music clips into eight genres using 518 precomputed audio features from the FMA-small dataset, comparing seven ML models and two ensembles under an artist-disjoint, leakage-free protocol. It also explores song similarity using PCA, K-means and nearest-neighbour search.</div></div>
+<div class="qa"><div class="q">Why FMA-small?</div><div class="a">It is a public, citable research dataset: 8,000 tracks, perfectly balanced (1,000 per genre), with official artist-disjoint splits and precomputed features. It runs on a laptop without a GPU or audio downloads.</div></div>
+<div class="qa"><div class="q">Did you process the audio yourself?</div><div class="a">For the experiment, no. I used FMA's published features, which were computed with librosa. That keeps the work reproducible. I did implement the same extraction recipe in <code>audio.py</code>, so the app can classify new MP3s as a demonstration.</div><div class="tip">"Then would predictions on my MP3 be accurate?" Roughly. Library versions differ slightly, so it is a demo, not part of the benchmark.</div></div>
+<div class="qa"><div class="q">What is one input sample?</div><div class="a">One track, represented by a vector of 518 numbers: 74 frame-level audio features, each summarised by 7 statistics over time. The target is one of 8 genre labels.</div></div>
+<div class="qa"><div class="q">What are MFCCs?</div><div class="a">Mel-frequency cepstral coefficients describe timbre. Take a frame's spectrum, group it into mel-scale bands (which mimic human hearing), take the log, then apply a discrete cosine transform. The first 20 coefficients summarise the spectral shape. In my results they were the most important feature family.</div></div>
+<div class="qa"><div class="q">What do chroma, spectral centroid and zero-crossing rate describe?</div><div class="a">Chroma is the energy in each of the 12 pitch classes (harmony). Spectral centroid is the centre of mass of the spectrum (brightness). Zero-crossing rate is how often the waveform changes sign (noisiness or percussiveness).</div></div>
+<div class="qa"><div class="q">Is there a tempo feature?</div><div class="a">No. The FMA feature set has no explicit tempo or BPM, so I don't claim to measure tempo. Rhythm only enters indirectly through statistics such as energy variance.</div></div>
+
+<h2>B. Evaluation and leakage</h2>
+<div class="qa"><div class="q">What is data leakage? Give examples.</div><div class="a">When information that wouldn't be available at prediction time influences training or model choice, making scores look better than reality. Examples: scaling with statistics from all data including test; the same artist in train and test; using artist ID as a feature; picking the model by its test score. My pipeline prevents all four.</div></div>
+<div class="qa"><div class="q">Why does the split need to be artist-disjoint?</div><div class="a">An artist's songs share voice, instruments and production. With a random track split, the model can recognise the artist instead of the genre and score unrealistically high. Artist-disjoint splits test generalisation to new artists. I verified zero shared artists between splits and inside every CV fold.</div></div>
+<div class="qa"><div class="q">What is StratifiedGroupKFold?</div><div class="a">K-fold cross-validation where "group" means all songs of one artist stay in the same fold, and "stratified" means each fold keeps roughly the same genre balance. I use 3 folds inside the 6,400 training songs.</div></div>
+<div class="qa"><div class="q">Training vs validation vs test: what is each for?</div><div class="a">Training: fitting models, tuning settings with CV, and learning ensemble weights. Validation: choosing one champion among the candidates. Test: one final measurement after the choice is locked. Then the champion is refitted on training plus validation before testing.</div></div>
+<div class="qa"><div class="q">How do you prove you didn't peek at the test set?</div><div class="a">The code writes <code>selection.json</code> with the champion before it ever requests test data, and an automated test makes the program fail if test data is requested earlier. The soft-voting ensemble actually scored slightly higher on test, and I did <i>not</i> switch to it.</div><div class="tip">"But the test set was used in your original project?" Yes. That's why I call v2 an extended benchmark comparison, not a fresh confirmation.</div></div>
+<div class="qa"><div class="q">Why refit on training + validation before testing?</div><div class="a">After choosing the settings, more data gives a better final model. The test set still stays untouched, so the evaluation remains fair.</div></div>
+<div class="qa"><div class="q">Why are validation scores higher than test scores?</div><div class="a">It happens for every trained model by a similar margin (about 0.59 vs 0.50 F1). The official test split contains different, apparently harder artists. It is a property of the split, not overfitting by one model. It also shows why reporting on an untouched set matters.</div></div>
+
+<h2>C. Preprocessing</h2>
+<div class="qa"><div class="q">Why scale features?</div><div class="a">Features have very different ranges. Spectral centroid is in the thousands of Hz while chroma lies between 0 and 1. Distance-based models (KNN, SVM) and gradient-trained networks would be dominated by large-valued features. Scaling puts them on a comparable footing, and it is fitted on training rows only.</div></div>
+<div class="qa"><div class="q">What is quantile scaling and why use it?</div><div class="a">It replaces each value by its rank in the training data and maps the ranks to a normal distribution. Statistics such as kurtosis and max have extreme outliers that distort standard scaling; ranks are robust to them. Cross-validation chose quantile scaling for the SVM, ANN and logistic regression.</div></div>
+<div class="qa"><div class="q">What is ANOVA feature selection?</div><div class="a">For each feature, a one-way ANOVA F statistic compares how far apart the genre means are relative to the spread within each genre. SelectKBest keeps the top k. It is fitted inside each fold, so the held-out songs never influence which features are kept. The best SVM keeps 256 features.</div></div>
+<div class="qa"><div class="q">Why did PCA lose to ANOVA selection for KNN?</div><div class="a">PCA keeps directions of high <i>variance</i> without looking at labels. High-variance directions aren't necessarily the ones that separate genres. ANOVA uses the labels to keep discriminative features.</div></div>
+
+<h2>D. Models</h2>
+<div class="qa"><div class="q">How does an SVM with an RBF kernel work? What are C and gamma?</div><div class="a">It finds the boundary with the maximum margin between classes. The RBF kernel exp(−γ‖x−y‖²) measures similarity, which lets the boundary curve: the kernel trick works in a high-dimensional space without computing it explicitly. C controls the penalty for misclassified points (high C = tighter fit, more overfitting risk). γ controls how local each point's influence is. I used C = 1 and γ = "scale" (1 / (number of features × variance)).</div><div class="tip">"How does the SVM handle 8 classes and give probabilities?" One-vs-one (28 pairwise classifiers), and Platt scaling fits a logistic curve on the SVM scores.</div></div>
+<div class="qa"><div class="q">How does KNN work, and why did it do poorly?</div><div class="a">It finds the k nearest training songs and lets them vote, weighted by inverse distance. It struggles in high dimensions because distances become similar (the curse of dimensionality) and every feature counts equally, even noisy ones. Selecting 128 features helped: CV F1 rose from 0.36 to 0.42.</div></div>
+<div class="qa"><div class="q">Explain your ANN.</div><div class="a">A multilayer perceptron: input of 518 features, one hidden layer of 512 ReLU neurons, and a softmax output over 8 genres. It is trained with backpropagation and the Adam optimiser at learning rate 0.0003, with a strong L2 penalty (α = 1) and early stopping on a 10% internal holdout. I averaged five networks with different random seeds to reduce the variance caused by initialisation.</div><div class="tip">"Is this deep learning on audio?" No. It is a shallow network on summary features. Deep learning on spectrograms is future work.</div></div>
+<div class="qa"><div class="q">What is early stopping?</div><div class="a">During training, monitor the score on a small held-out part of the training data. When it hasn't improved for 20 epochs, stop. This prevents the network from memorising the training songs.</div></div>
+<div class="qa"><div class="q">Why average ANN seeds instead of picking the best seed?</div><div class="a">Picking the luckiest seed by its score is a form of optimistic selection. Averaging all five predeclared seeds is fair and usually better: the 5-seed average had higher validation F1 (0.569) than any single seed.</div></div>
+<div class="qa"><div class="q">How does a decision tree choose splits?</div><div class="a">At each node it tries features and thresholds and picks the split that reduces Gini impurity the most. Gini = 1 − Σ pₖ², where pₖ is the share of genre k in the node. Depth and minimum leaf size limit overfitting. I used depth 8 and at least 5 samples per leaf.</div></div>
+<div class="qa"><div class="q">Bagging vs boosting? Where are they in your project?</div><div class="a">Bagging trains many models independently on random variations and averages them, which reduces variance. Extra Trees is an example. Boosting trains models sequentially, each fitting the errors of the previous ones, which reduces bias. LightGBM gradient boosting is an example.</div></div>
+<div class="qa"><div class="q">How does gradient boosting work?</div><div class="a">Start with a simple prediction. Repeatedly fit a small tree to the gradient of the loss (roughly, the remaining errors) and add it with a small learning rate (0.03). After 500 trees the sum is a strong model. Subsampling rows and features plus L2 regularisation prevent overfitting.</div></div>
+<div class="qa"><div class="q">Why include Logistic Regression and the Dummy?</div><div class="a">They are reference points. The dummy (12.5%) shows the chance level. Logistic regression is the linear baseline; nonlinear models beat it by only about 3 points, which tells us much of the usable signal is close to linear.</div></div>
+<div class="qa"><div class="q">Which single model was best?</div><div class="a">It depends on the set, and that is the point. LightGBM was best on validation (0.587 F1), but the SVM was best on test (49.75%). Rankings of single models flip within the noise of 800 songs. The ensembles were on top in both, which is why an ensemble is the champion.</div></div>
+
+<h2>E. Ensembles</h2>
+<div class="qa"><div class="q">Why can an ensemble beat its members?</div><div class="a">If models are similarly accurate but make different mistakes, averaging their probabilities cancels some errors: the wisdom of crowds. The SVM, boosted trees and neural network use very different principles, so their errors are only partly correlated.</div></div>
+<div class="qa"><div class="q">What are out-of-fold predictions and why do you need them?</div><div class="a">In K-fold CV every training song is predicted once by a model that didn't train on it. Collecting these gives honest predictions for all 6,400 training songs. I learn the ensemble weights from them, so the validation and test sets stay untouched. Learning weights from in-sample predictions would favour overfitted models.</div></div>
+<div class="qa"><div class="q">Explain your soft-voting ensemble.</div><div class="a">Weights come from Caruana's greedy forward selection. Starting empty, each round adds (with replacement) the model that most improves the OOF macro F1 of the averaged probabilities. After 21 rounds, each model's weight is its pick count divided by 21: SVM 29%, ANN 24%, Extra Trees 19%, LightGBM 19%, KNN 5%, LR 5%. The Decision Tree was never picked.</div></div>
+<div class="qa"><div class="q">What is stacking? Why did it win?</div><div class="a">A meta-learner, here multinomial logistic regression, is trained on the 7 members' OOF log-probabilities (56 inputs) to produce the final prediction. It can learn genre-specific trust in each model. Its strength C = 0.01 was chosen by an inner grouped CV. It had the best validation macro F1 (0.591), so it became the champion. On test it scored 50.38%, statistically the same as soft voting (50.75%).</div><div class="tip">"Isn't the meta-learner overfitting?" It is strongly regularised (C = 0.01), trained only on out-of-fold predictions, and its CV score is from a nested CV. Validation and test confirm it generalises.</div></div>
+<div class="qa"><div class="q">Why not just pick the soft-voting ensemble, since it scored higher on test?</div><div class="a">Because that would mean choosing by test score, which is leakage. The selection rule was fixed in advance (best validation macro F1), and the 0.4-point difference is far inside the ±3.4-point uncertainty anyway.</div></div>
+
+<h2>F. Metrics and statistics</h2>
+<div class="qa"><div class="q">Why macro F1 rather than accuracy?</div><div class="a">Macro F1 averages F1 over genres with equal weight. It requires both precision and recall to be good and exposes a model that ignores a hard genre. The dummy gets 12.5% accuracy but only 0.028 macro F1, which shows how accuracy can hide failure.</div></div>
+<div class="qa"><div class="q">Define precision, recall and F1, and compute one from your results.</div><div class="a">Precision = TP / (TP + FP); recall = TP / (TP + FN); F1 = their harmonic mean. For Hip-Hop on test: 74 of 100 Hip-Hop songs found, so recall is 0.74. 74 of 106 Hip-Hop predictions correct, so precision is 0.698. F1 = 0.718.</div></div>
+<div class="qa"><div class="q">Why is the dummy's macro F1 0.028?</div><div class="a">It predicts one genre for everything. That genre has precision 0.125 and recall 1, so F1 = 0.222. The other seven have F1 0. Averaged over 8 genres, that gives 0.028.</div></div>
+<div class="qa"><div class="q">What is top-3 accuracy and why report it?</div><div class="a">The share of songs whose true genre is among the model's three most probable genres: 80.4% for the champion. Because genres overlap, a correct second or third guess is still useful for tagging or recommendations.</div></div>
+<div class="qa"><div class="q">How confident are you in 50.38%?</div><div class="a">A 2,000-sample bootstrap over the 800 test songs gives a 95% interval of 47.1% to 53.9%. So differences of one or two points between models are within noise.</div></div>
+<div class="qa"><div class="q">What does the McNemar test do, and what did it show?</div><div class="a">It compares two classifiers on the same test songs, using only the songs where they disagree. Compared with the original SVM: 57 songs only the new model got right vs 47 only the old one, p = 0.378, not significant. Compared with the first-improvement ANN: 79 vs 54, p = 0.037, significant. So I describe the gain over the original as observed, not proven.</div></div>
+<div class="qa"><div class="q">What does the confusion matrix tell you?</div><div class="a">Rows are actual genres and columns are predicted genres. Hip-Hop is rarely confused (74/100 correct). Experimental is often called Instrumental (27). Pop is often called Electronic (22). Folk is spread across International, Experimental, Pop and Instrumental. These are acoustically or stylistically neighbouring genres.</div></div>
+<div class="qa"><div class="q">Are the model's probabilities meaningful?</div><div class="a">Yes. When the champion's top probability is at least 75%, it is right 82% of the time; below 30%, only 23%. So confidence is a useful signal for when to trust a prediction.</div></div>
+
+<h2>G. Features and discovery</h2>
+<div class="qa"><div class="q">Which features matter most, and how did you measure it?</div><div class="a">Grouped permutation importance: shuffle one whole feature family across validation songs and measure the drop in macro F1 for the training-only champion. MFCC dropped F1 by 0.259 and spectral contrast by 0.140; everything else was much smaller. So timbre and production texture carry most of the genre information.</div><div class="tip">"Does that mean MFCCs cause genre?" No. It shows what this model relies on. Correlated families can substitute for each other.</div></div>
+<div class="qa"><div class="q">What does PCA do, and does it use genre labels?</div><div class="a">It finds orthogonal directions of maximum variance (eigenvectors of the covariance matrix) and projects the data onto them. It does not use labels; genres only colour the plot. Two components keep 18.9% of the variance (for the map); 50 keep 71.6% (for clustering and similarity).</div></div>
+<div class="qa"><div class="q">How does K-means work? Why doesn't it find the 8 genres?</div><div class="a">It alternates between assigning points to the nearest of k centres and moving each centre to its points' mean, minimising the within-cluster squared distance. It groups songs by acoustic similarity, but genre is a cultural label that only partly follows sound. So agreement is low: ARI 0.14, NMI 0.23, silhouette 0.03.</div></div>
+<div class="qa"><div class="q">What do ARI, NMI and silhouette measure?</div><div class="a">ARI is the agreement between clusters and genres, corrected for chance (0 = random). NMI is the shared information between the two labellings (0 to 1). Silhouette is how compact and separated the clusters are geometrically (−1 to 1). The first two compare with the labels; silhouette doesn't use labels at all.</div></div>
+<div class="qa"><div class="q">How do you find similar songs?</div><div class="a">Project the song into the training-fitted 50-dimensional PCA space and return the training songs with the smallest Euclidean distance. The song itself and songs by the same artist are excluded. Genre is shown but not used in the distance.</div></div>
+
+<h2>H. Engineering and reflection</h2>
+<div class="qa"><div class="q">How is the project reproducible?</div><div class="a">Fixed seeds; the data is verified by SHA-1 and SHA-256 checksums; all package versions are recorded; every CV score, fold assignment, selection, prediction and model is saved; one command reruns everything; the reports are generated from saved results; 37 automated tests check the critical rules; and scripts/verify_artifacts.py reconciles every saved model, prediction and report number.</div></div>
+<div class="qa"><div class="q">How long does it take, and how did you speed it up?</div><div class="a">About 20 minutes on 2 CPU cores for 56 configurations × 3 folds plus refits. The fits are independent, so joblib runs them in parallel worker processes, each limited to one numerical thread.</div></div>
+<div class="qa"><div class="q">What are the main limitations?</div><div class="a">Summary statistics lose temporal structure, which is the main ceiling. Genre labels overlap. The test set was already viewed in the original project and has only 800 songs. The search grids are finite. And own-audio extraction differs slightly from the original features.</div></div>
+<div class="qa"><div class="q">What would you do next to get much higher accuracy?</div><div class="a">Change the representation, not the classifier. Train a CNN on mel-spectrograms or use pretrained audio embeddings (VGGish, PANNs, CLAP) that capture rhythm and time structure. Scale to FMA-medium and confirm on a fresh artist-disjoint test set.</div></div>
+<div class="qa"><div class="q">What did you personally learn from this project?</div><div class="a">(Make this personal.) For example: that honest evaluation matters more than a high number; that model rankings on small test sets are noisy; that ensembles give stability; and that the choice of features often limits performance more than the choice of algorithm.</div></div>
+
+<!-- 15 -->
+<h1><span class="num">15</span>Cheat sheet and glossary</h1>
+<h2>Numbers to remember</h2>
+<table>
+<tr><th>Fact</th><th class="n">Value</th><th>Fact</th><th class="n">Value</th></tr>
+<tr><td>Songs / genres / features</td><td class="n">8,000 / 8 / 518</td><td>Split</td><td class="n">6,400 / 800 / 800</td></tr>
+<tr><td>Chance accuracy</td><td class="n">12.5%</td><td>Champion</td><td class="n">Stacked Ensemble</td></tr>
+<tr><td>Test accuracy</td><td class="n">50.38%</td><td>Test macro F1</td><td class="n">0.499</td></tr>
+<tr><td>95% interval</td><td class="n">47.1–53.9%</td><td>Top-3 accuracy</td><td class="n">80.4%</td></tr>
+<tr><td>Original (SVM)</td><td class="n">49.13%</td><td>McNemar vs original</td><td class="n">p = 0.378</td></tr>
+<tr><td>First improvement (ANN)</td><td class="n">47.25%</td><td>McNemar vs v1</td><td class="n">p = 0.037</td></tr>
+<tr><td>Configs × folds</td><td class="n">56 × 3</td><td>Runtime</td><td class="n">≈20 min, 2 cores</td></tr>
+<tr><td>Best / worst genre (F1)</td><td class="n">Hip-Hop 0.72 / Folk 0.22</td><td>Top feature family</td><td class="n">MFCC (−0.259)</td></tr>
+<tr><td>PCA variance 2 / 50 PCs</td><td class="n">18.9% / 71.6%</td><td>K-means ARI / NMI</td><td class="n">0.14 / 0.23</td></tr>
+<tr><td>Confidence ≥ 75%</td><td class="n">82% right</td><td>Confidence &lt; 30%</td><td class="n">23% right</td></tr>
+</table>
+
+<h2>Glossary</h2>
+<table style="font-size:8.6pt">
+<tr><td><b>Artist-disjoint</b></td><td>No artist appears in more than one split.</td></tr>
+<tr><td><b>Bootstrap</b></td><td>Resampling the data with replacement to estimate uncertainty.</td></tr>
+<tr><td><b>Cross-validation</b></td><td>Rotating train/evaluate splits so every sample is evaluated once.</td></tr>
+<tr><td><b>Data leakage</b></td><td>Information from evaluation data influencing training or selection.</td></tr>
+<tr><td><b>Early stopping</b></td><td>Stopping neural-net training when an internal holdout stops improving.</td></tr>
+<tr><td><b>Ensemble</b></td><td>Combining several models' predictions.</td></tr>
+<tr><td><b>Hyperparameter</b></td><td>A setting chosen before training (C, k, depth), not learned from data.</td></tr>
+<tr><td><b>Kernel trick</b></td><td>Computing similarity in a high-dimensional space without building it.</td></tr>
+<tr><td><b>Macro F1</b></td><td>Unweighted average of per-class F1 scores.</td></tr>
+<tr><td><b>Meta-learner</b></td><td>The second-level model in stacking.</td></tr>
+<tr><td><b>OOF predictions</b></td><td>Predictions for each training sample from a model that didn't train on it.</td></tr>
+<tr><td><b>Overfitting</b></td><td>Memorising training data instead of learning general patterns.</td></tr>
+<tr><td><b>Permutation importance</b></td><td>The score drop when a feature (family) is randomly shuffled.</td></tr>
+<tr><td><b>Pipeline</b></td><td>A chain of preprocessing plus a model, fitted together to avoid leakage.</td></tr>
+<tr><td><b>Regularisation</b></td><td>A penalty that keeps a model simple (L2, small C, large α).</td></tr>
+<tr><td><b>Softmax</b></td><td>Turns scores into probabilities that sum to 1.</td></tr>
+<tr><td><b>Unsupervised</b></td><td>Learning without labels (PCA, K-means).</td></tr>
+</table>
+<p class="small" style="margin-top:6px">References: Defferrard et al. (2017), FMA, ISMIR · Caruana et al. (2004), ICML · scikit-learn (2011) · LightGBM (2017).</p>
+</body>
+</html>

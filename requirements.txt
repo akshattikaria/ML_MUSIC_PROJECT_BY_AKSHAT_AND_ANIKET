@@ -1,2 +1,4 @@
-# Python 3.11-3.13. Installs MusicMap with notebook, test, demo-app and audio extras.
--e .[notebook,test,app,audio]
+# Use Python 3.12 (64-bit). Python 3.13 also works; 3.14+ is not supported yet.
+# Installs MusicMap, the Streamlit demo app and audio-file support.
+# The saved models were trained with scikit-learn 1.8, which pyproject.toml pins.
+-e .[app,audio]

@@ -276,7 +276,7 @@ display(pd.DataFrame(rows))
 
 The project saves every validation candidate, the pre-test selection, all test predictions, raw confusion counts, fitted pipelines, source checksums, dependency versions, and random seeds.
 
-The Markdown, HTML, and editable Word reports are generated from these saved measurements. The report includes both teammates' academic details; adapt the formatting to the instructor's requirements. The presentation outline and viva guide help you explain your work. Run `python scripts/verify_artifacts.py --test-report /tmp/musicmap-tests.xml` after running pytest with `--junitxml=/tmp/musicmap-tests.xml` to reconcile saved models and reports and refresh verification metadata."""),
+The Markdown, HTML, and editable Word reports are generated from these saved measurements. The report includes both teammates' academic details; adapt the formatting to the instructor's requirements. The presentation outline and viva guide help you explain your work. Run `python scripts/verify_artifacts.py --test-report test-report.xml` after running pytest with `--junitxml=test-report.xml` to reconcile saved models and reports and refresh verification metadata."""),
         code("""display(pd.Series({
     "Python": run_info["python"],
     "scikit-learn": run_info["versions"]["scikit-learn"],

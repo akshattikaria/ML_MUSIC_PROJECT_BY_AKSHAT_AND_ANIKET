@@ -1,0 +1,3 @@
+# Everything: the app, audio support, the notebook and the test tools.
+# Use Python 3.12 (64-bit) or 3.13.
+-e .[app,audio,notebook,test]
